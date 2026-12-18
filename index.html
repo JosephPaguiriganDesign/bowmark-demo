@@ -435,11 +435,15 @@
       padding: 8px 10px;
     }
     .store-link {
-      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      font-size: 13px;
       color: var(--stone);
       text-decoration: none;
       text-align: center;
-      padding: 4px 0;
+      padding: 6px 8px;
     }
     .store-link:hover { color: var(--ink); text-decoration: underline; }
 
@@ -477,7 +481,7 @@
       border-radius: 8px;
       background: var(--travertine);
       color: var(--ink);
-      font-size: 11.5px;
+      font-size: 16px;
     }
 
     /* Quiet Safari Footer */
@@ -615,7 +619,7 @@
       border-radius: 10px;
       background: var(--travertine);
       color: var(--ink);
-      font-size: 15px;
+      font-size: 16px;
       font-family: inherit;
     }
     .textarea { min-height: 84px; resize: vertical; }
@@ -650,8 +654,12 @@
       margin-top: 8px;
     }
     .sample-pill {
-      font-size: 11px;
-      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      font-size: 12px;
+      padding: 0 14px;
       border-radius: 999px;
       border: 1px solid var(--stone);
       background: var(--travertine);
@@ -712,7 +720,7 @@
           <img class="brand-icon" src="./icon-mark-l.png" alt="Bowmark house mark" />
           <span class="brand-name">Bowmark</span>
         </div>
-        <span class="demo-badge">Atelier Interactive</span>
+        <a class="demo-badge" href="https://josephpaguirigandesign.github.io/bowmark-site/" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink);">Product Site &#8599;</a>
       </div>
       <div class="mode-switch" role="tablist" aria-label="Demo mode">
         <button id="mode-creator" class="mode-btn active" role="tab" aria-selected="true">Creator iOS App</button>
@@ -736,7 +744,7 @@
         </div>
 
         <div class="spoiler-card">
-          <span class="eyebrow" style="margin:0;">Spoiler Mode (Live Sync)</span>
+          <span class="eyebrow" style="margin:0;">Surprise Protection</span>
           <div class="spoiler-segments">
             <button type="button" class="seg-btn" data-mode="fullSurprise">Full Surprise</button>
             <button type="button" class="seg-btn" data-mode="countOnly">Count Only</button>
@@ -752,7 +760,7 @@
 
         <div id="reveal-banner" class="reveal-banner">
           <h3>Happy belated. Ready to see who picked what?</h3>
-          <p>Reveal your gift givers to keep track of thank-you notes—included free with every edit.</p>
+          <p>Reveal your gift givers to keep track of thank-you notes—included free with every wishlist.</p>
           <button type="button" id="reveal-btn" class="btn-champagne-dark">Reveal Gift Givers</button>
         </div>
 
@@ -763,7 +771,7 @@
       <section id="tab-gifts" class="hidden">
         <p class="eyebrow">SHARED WITH YOU</p>
         <h1 class="serif-title">Gifts</h1>
-        <p class="subline">Edits shared with you and gifts you’ve reserved in Safari appear here.</p>
+        <p class="subline">Birthday wishlists shared with you and gifts you’ve reserved appear here.</p>
         <div id="gifts-list" class="wish-grid"></div>
       </section>
     </main>
@@ -772,7 +780,7 @@
     <main id="guest-view" class="main-view hidden">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
         <span class="eyebrow" style="margin:0;">SAFARI · ZERO LOGIN</span>
-        <button type="button" id="guest-switch-edit" class="sample-pill">Switch Edit</button>
+        <button type="button" id="guest-switch-edit" class="sample-pill">Switch Wishlist</button>
       </div>
 
       <p id="guest-eyebrow" class="eyebrow"></p>
@@ -795,7 +803,7 @@
       <footer class="safari-footer">
         <button type="button" id="download-ics-btn" class="ics-btn"></button>
         <p class="viral-line">A calmer way to share a birthday list.</p>
-        <button type="button" id="viral-create-btn" class="viral-cta">Create your own birthday edit →</button>
+        <button type="button" id="viral-create-btn" class="viral-cta">Create your own birthday wishlist →</button>
         <button type="button" id="open-report-btn" class="report-link">Report this list</button>
       </footer>
     </main>
@@ -803,7 +811,7 @@
     <!-- iOS BOTTOM TAB BAR (CREATOR MODE ONLY) -->
     <nav id="ios-tabbar" class="ios-tabbar" aria-label="Primary tabs">
       <button type="button" id="nav-edits" class="tab-btn active">
-        <span>Edits</span>
+        <span>Wishlists</span>
         <span class="tab-accent"></span>
       </button>
       <button type="button" id="nav-gifts" class="tab-btn">
@@ -817,13 +825,9 @@
   <div id="add-backdrop" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="add-sheet-title">
     <div class="sheet">
       <h3 id="add-sheet-title">Save to Bowmark</h3>
-      <p class="wish-note" style="margin-bottom:8px;">Paste any store link for 1-tap auto-fill, or test the 2.5s manual fallback.</p>
+      <p class="wish-note" style="margin-bottom:8px;">Paste any store link (optional), or add a non-link wish like a coffee date or experience.</p>
       <label class="field-label" for="add-url">Product Link (optional)</label>
       <input id="add-url" class="input" placeholder="https://..." />
-      <div class="sample-pills">
-        <button type="button" class="sample-pill" data-sample="lelabo">Try Auto-Fill (Le Labo)</button>
-        <button type="button" class="sample-pill" data-sample="blocked">Try 2.5s Blocked Fallback</button>
-      </div>
       <div id="fetch-status" class="helper-text hidden">Fetching details…</div>
       <div id="fallback-box" class="fallback-notice hidden">
         We couldn’t pull the page details automatically. Add a title below—your link is already attached.
@@ -831,6 +835,8 @@
       <form id="add-form">
         <label class="field-label" for="add-title">Title</label>
         <input id="add-title" class="input" required placeholder="What is it? (e.g., Linen throw, ceramic mug)" />
+        <label class="field-label" for="add-price">Approximate price (optional)</label>
+        <input id="add-price" class="input" placeholder="e.g., around 45 or 60–80" />
         <label class="field-label" for="add-note">Size, color, or note (optional)</label>
         <input id="add-note" class="input" placeholder="Size, color, or a quick note" />
         <label class="check-row">
@@ -838,7 +844,7 @@
           <span>Always Welcome (allow multiple guests to gift this)</span>
         </label>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
-          <button type="submit" class="btn-primary">Save Wish</button>
+          <button type="submit" class="btn-primary">Save Gift</button>
           <button type="button" id="cancel-add-btn" class="btn-outline btn-compact">Cancel</button>
         </div>
       </form>
@@ -924,9 +930,9 @@
             slug: "maya32atelier",
             title: "Maya’s Thirty-Second",
             honoree: "Maya",
-            eyebrow: "EDITION NO. 32 · MAY 18",
+            eyebrow: "MAYA’S BIRTHDAY · MAY 18",
             audience: "For Me",
-            birthdayDate: "2026-05-18",
+            birthdayDate: "2027-05-18",
             spoilerMode: "fullSurprise",
             revealed: false,
             items: [
@@ -1007,7 +1013,7 @@
             honoree: "Leo",
             eyebrow: "FAMILY BIRTHDAYS · OCT 12",
             audience: "For Someone Else",
-            birthdayDate: "2026-10-12",
+            birthdayDate: "2027-10-12",
             spoilerMode: "organizerView",
             revealed: false,
             items: [
@@ -1152,15 +1158,31 @@
           byId("surprise-count").textContent = reservedCount + " of " + total + " reserved";
         }
 
+        if (edit.audience === "For Me" && edit.spoilerMode === "organizerView") {
+          edit.spoilerMode = "fullSurprise";
+        }
         document.querySelectorAll(".seg-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-mode") === edit.spoilerMode);
+          const mode = btn.getAttribute("data-mode");
+          const lockedOff = edit.audience === "For Me" && mode === "organizerView";
+          btn.classList.toggle("hidden", lockedOff);
+          btn.disabled = lockedOff;
+          btn.classList.toggle("active", mode === edit.spoilerMode);
         });
         byId("spoiler-helper").textContent = SPOILER_HELPERS[edit.spoilerMode];
 
-        // Reveal banner shows when not yet revealed and not Organizer View
+        function isBirthdayPassed(ed) {
+          if (!ed.birthdayDate) return false;
+          const parts = ed.birthdayDate.split("-").map(Number);
+          const now = new Date();
+          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const bday = new Date(parts[0], parts[1] - 1, parts[2]);
+          return today > bday;
+        }
+
+        // Reveal banner shows ONLY after the birthday has passed, when not yet revealed and not Organizer View
         byId("reveal-banner").classList.toggle(
           "hidden",
-          edit.revealed || edit.spoilerMode === "organizerView"
+          edit.revealed || edit.spoilerMode === "organizerView" || !isBirthdayPassed(edit)
         );
 
         const showClaimDetails = edit.revealed || edit.spoilerMode === "organizerView";
@@ -1222,6 +1244,7 @@
               '<h2 class="wish-title">' +
               it.title +
               "</h2>" +
+              (it.price ? '<p class="wish-note" style="font-weight:600;color:var(--ink);">' + it.price + "</p>" : "") +
               (it.note ? '<p class="wish-note">' + it.note + "</p>" : "") +
               '<div class="card-foot">' +
               statusHtml +
@@ -1269,7 +1292,7 @@
         if (myClaims.length === 0) {
           byId("gifts-list").innerHTML =
             '<div class="wish-card"><div class="card-body">' +
-            '<h2 class="wish-title">No shared edits yet.</h2>' +
+            '<h2 class="wish-title">No shared wishlists yet.</h2>' +
             '<p class="wish-note">Tap “Safari Guest Card” above and reserve a gift—it will sync here automatically.</p>' +
             '<button type="button" id="jump-guest-btn" class="btn-primary">Open Safari Guest Card</button>' +
             "</div></div>";
@@ -1373,6 +1396,7 @@
               '<h2 class="wish-title">' +
               it.title +
               "</h2>" +
+              (it.price ? '<p class="wish-note" style="font-weight:600;color:var(--ink);">' + it.price + "</p>" : "") +
               (it.note ? '<p class="wish-note">' + it.note + "</p>" : "") +
               '<div class="card-foot">' +
               actionHtml +
@@ -1429,6 +1453,9 @@
       }
 
       function releaseClaim(editId, itemId, claimId) {
+        if (!window.confirm("Release your reservation? This gift will become available for other guests again.")) {
+          return;
+        }
         const edit = state.edits.find((e) => e.id === editId);
         if (!edit) return;
         const item = edit.items.find((i) => i.id === itemId);
@@ -1522,7 +1549,9 @@
       document.querySelectorAll(".seg-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const edit = currentEdit();
-          edit.spoilerMode = btn.getAttribute("data-mode");
+          const mode = btn.getAttribute("data-mode");
+          if (edit.audience === "For Me" && mode === "organizerView") return;
+          edit.spoilerMode = mode;
           if (edit.spoilerMode !== "organizerView") edit.revealed = false;
           render();
         });
@@ -1540,8 +1569,15 @@
         const text =
           "I put together a few things I’ve been eyeing for my birthday. You can reserve anything right in Safari—no app or login needed, and it stays a surprise for me: https://bowmark.app/e/" +
           edit.slug;
-        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
-        showToast("Private link copied — switching to Safari Guest Card.");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast("Private link copied — switching to Safari Guest Card.");
+          }).catch(() => {
+            showToast("Couldn’t copy automatically — view link on Safari Guest Card.");
+          });
+        } else {
+          showToast("Switching to Safari Guest Card.");
+        }
         setTimeout(() => { state.mode = "guest"; render(); }, 700);
       });
 
@@ -1549,6 +1585,7 @@
       byId("open-add-btn").addEventListener("click", () => {
         byId("add-url").value = "";
         byId("add-title").value = "";
+        byId("add-price").value = "";
         byId("add-note").value = "";
         byId("add-always").checked = false;
         byId("fetch-status").classList.add("hidden");
@@ -1598,6 +1635,7 @@
           title,
           store,
           url: rawUrl || null,
+          price: byId("add-price").value.trim(),
           note: byId("add-note").value.trim(),
           category: "New",
           monogram: title[0].toUpperCase(),
